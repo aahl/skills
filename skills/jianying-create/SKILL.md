@@ -96,3 +96,20 @@ metadata:
 | 首装/升级、`< 11.9.1` 引导、剪辑 Agent 门禁、两次修改管控、客诉与反馈二维码 | [install-upgrade-and-support.md](references/install-upgrade-and-support.md) |
 | 完整六条安全红线、IP/涉政/真人/地图与 AI 标识细则、数据隔离 | [safety-and-compliance.md](references/safety-and-compliance.md) |
 | 独立续聊、工程/页面切换、`hub_not_authorized`、`hub_workspace_context_required`、关页、401、分屏/助手 | [session-and-window.md](references/session-and-window.md) |
+
+
+## MCP Server
+```bash
+export MCP_CMD='npx -y @capcut/jianying-mcp@latest'
+
+# List available tools
+alias mcp-list="npx -y mcporter list --stdio '$MCP_CMD'"
+mcp-list --all-parameters
+
+# Get the schema of the specified tool
+mcp-list --json | jq -r '.tools[] | select(.name == "<tool_name>")'
+
+# Call specified tool
+alias mcp-call="npx -y mcporter call --stdio '$MCP_CMD'"
+mcp-call --tool <tool_name> --args '{"key":"val"}' --timeout 300000
+```

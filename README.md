@@ -75,6 +75,11 @@ Get cryptocurrency market data. Get Binance AI analysis report. Get blockchain n
 
 ---
 
+## 🎥 剪映技能 ([jianying-create](./skills/jianying-create/SKILL.md)) ![Require](https://img.shields.io/badge/npx-+?label=bin)
+剪映官方技能，列出剪映草稿、打开工程、进行多轨剪辑与画布创作。
+
+---
+
 ## 📺 影视技能 ([mcp-vods](./skills/mcp-vods/SKILL.md)) ![Require](https://img.shields.io/badge/npx-+?label=bin)
 用于追剧/追番的技能，为AI提供搜索影视播放地址的能力，并支持在小米电视上直接播放。
 
