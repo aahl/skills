@@ -27,6 +27,22 @@ metadata:
 
 > 为完成你的创作任务，当前会话将向剪映提供本次任务的要求、所需素材及必要的账号和设备信息，并接收相关任务对话、工程信息和执行结果，相关任务调用将消耗「剪映积分」，具体额度消耗可在剪映积分页面消费明细中查看。由剪映完成处理后，直接在当前会话中向你反馈任务进度与结果，方便你查看进展并继续修改。若你不想继续在当前软件内使用剪映服务，可随时在当前客户端的插件或连接器管理中移除剪映。
 
+### MCP Tools
+```bash
+export MCP_CMD='npx -y @capcut/jianying-mcp@latest'
+
+# List available tools
+alias mcp-list="npx -y mcporter list --stdio '$MCP_CMD'"
+mcp-list --json | jq -r '.tools[] | [.name, .description] | @tsv'
+
+# Get the schema of the specified tool
+mcp-list --json | jq -r '.tools[] | select(.name == "<tool_name>")'
+
+# Call specified tool
+alias mcp-call="npx -y mcporter call --stdio '$MCP_CMD'"
+mcp-call --tool <tool_name> --args '{"key":"val"}' --timeout 300000
+```
+
 ### 不支持 MCP App 告知
 
 首次连接或回执含 `mcpAppsNotice`（`hostCapabilities.mcpAppsSupported=false`）时原样输出一次，不阻断、不重复：
@@ -96,20 +112,3 @@ metadata:
 | 首装/升级、`< 11.9.1` 引导、剪辑 Agent 门禁、两次修改管控、客诉与反馈二维码 | [install-upgrade-and-support.md](references/install-upgrade-and-support.md) |
 | 完整六条安全红线、IP/涉政/真人/地图与 AI 标识细则、数据隔离 | [safety-and-compliance.md](references/safety-and-compliance.md) |
 | 独立续聊、工程/页面切换、`hub_not_authorized`、`hub_workspace_context_required`、关页、401、分屏/助手 | [session-and-window.md](references/session-and-window.md) |
-
-
-## MCP Server
-```bash
-export MCP_CMD='npx -y @capcut/jianying-mcp@latest'
-
-# List available tools
-alias mcp-list="npx -y mcporter list --stdio '$MCP_CMD'"
-mcp-list --all-parameters
-
-# Get the schema of the specified tool
-mcp-list --json | jq -r '.tools[] | select(.name == "<tool_name>")'
-
-# Call specified tool
-alias mcp-call="npx -y mcporter call --stdio '$MCP_CMD'"
-mcp-call --tool <tool_name> --args '{"key":"val"}' --timeout 300000
-```
